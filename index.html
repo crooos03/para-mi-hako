@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Para mi Hako">
+<meta property="og:description" content="24 detallitos, uno cada día hasta Nochebuena.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+<style>html,body{min-height:100%}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Calendario de Mi Hako</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Shippori+Mincho:wght@600;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap">
+<style>
+/* Layout: portada con rama de cerezo y conejita; debajo, 24 amuletos omamori en rejilla; cada uno abre una hoja. Un solo tema pastel, a propósito. */
+:root{
+  color-scheme:light;
+  --salvia:#a9bda3; --salvia-osc:#4f664f; --salvia-suave:#e6eee1;
+  --rosa:#c58a90; --rosa-osc:#8f4f5a; --rosa-suave:#f4dfe0;
+  --lila:#d9d3ea; --durazno:#f6dfcb; --cielo:#d3e5ea;
+  --papel:#fffdfb; --tinta:#42393d; --tenue:#75686d;
+  --f-titulo:"Shippori Mincho",Georgia,serif;
+  --f-texto:"Zen Maru Gothic","Trebuchet MS",system-ui,sans-serif;
+  --f-mano:"Caveat","Segoe Print",cursive;
+}
+*{box-sizing:border-box}
+body{background:linear-gradient(180deg,var(--rosa-suave) 0,var(--salvia-suave) 520px,var(--salvia-suave) 100%);background-color:var(--salvia-suave);color:var(--tinta);font-family:var(--f-texto);font-size:16px;line-height:1.65;min-height:100%}
+#cielo{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.cae{position:absolute;top:-20px;animation:caer linear infinite}
+.cae.petalo{width:12px;height:9px;background:#e9b7bd;border-radius:100% 0 100% 40%}
+.cae.nieve{width:7px;height:7px;background:#fff;border-radius:50%}
+@keyframes caer{to{transform:translate(60px,110vh) rotate(420deg)}}
+main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.portada{width:min(100%,420px);height:auto;display:block}
+h1{font-family:var(--f-titulo);font-size:clamp(2rem,9vw,3.2rem);line-height:1.15;margin:0;color:var(--rosa-osc);text-wrap:balance}
+.sub{margin:0;max-width:34ch;color:var(--tinta)}
+#faltan{font-family:var(--f-mano);font-size:1.6rem;color:var(--salvia-osc);margin:0}
+button{font-family:inherit;font-size:1rem;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--salvia-osc);outline-offset:3px}
+.btn{background:var(--rosa-osc);color:#fff;border:0;border-radius:999px;padding:11px 22px;font-weight:700;text-decoration:none;display:inline-block}
+.btn.sec{background:var(--salvia-osc)}
+.btn:disabled{opacity:.5;cursor:default}
+#aviso-revision{background:var(--papel);border:2px dashed var(--rosa-osc);border-radius:14px;padding:10px 14px;margin-bottom:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center}
+#rejilla{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 10px;margin:34px 0 20px;padding:0;list-style:none}
+@media (min-width:620px){#rejilla{grid-template-columns:repeat(6,minmax(0,1fr));gap:28px 16px}}
+.amuleto{position:relative;width:100%;aspect-ratio:3/4.1;border:0;padding:0;background:none;transform-origin:50% -8px}
+.amuleto .nudo{position:absolute;left:50%;top:-11px;width:30px;height:20px;transform:translateX(-50%);z-index:2}
+.amuleto .bolsa{position:absolute;inset:0;background:var(--c);clip-path:polygon(24% 0,76% 0,100% 17%,100% 100%,0 100%,0 17%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:0 0 10px 10px}
+.amuleto .bolsa::after{content:"";position:absolute;inset:19% 9% 7%;border:1.5px dashed rgba(66,57,61,.35);border-radius:6px}
+.amuleto .num{font-family:var(--f-titulo);font-size:1.75rem;line-height:1;margin-top:10px}
+.amuleto .estado{font-size:.72rem;font-weight:700;line-height:1.2}
+.amuleto.cerrado .bolsa{filter:saturate(.45);opacity:.68}
+.amuleto.abierto .bolsa{background:var(--papel)}
+.amuleto.hoy{animation:mecer 2.6s ease-in-out infinite}
+.amuleto.hoy .bolsa{background:var(--rosa-osc);color:#fff}
+.amuleto.hoy .bolsa::after{border-color:rgba(255,255,255,.7)}
+.amuleto:hover .bolsa{transform:translateY(2px)}
+@keyframes mecer{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+#toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tinta);color:#fff;border-radius:999px;padding:10px 18px;width:max-content;max-width:calc(100% - 32px);text-align:center;z-index:20}
+footer{text-align:center;color:var(--tenue)}
+#secreto{background:none;border:0;color:var(--tenue);font-family:var(--f-mano);font-size:1.35rem}
+#llave{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+input,textarea{font:inherit;color:var(--tinta);background:#fff;border:2px solid var(--salvia);border-radius:12px;padding:9px 12px;max-width:100%}
+dialog{border:0;padding:0;border-radius:22px;background:var(--papel);color:var(--tinta);width:min(520px,calc(100% - 24px));max-height:88vh;box-shadow:0 24px 60px rgba(66,40,50,.35)}
+dialog::backdrop{background:rgba(66,50,58,.55)}
+.hoja{padding:22px 20px 26px;display:flex;flex-direction:column;gap:14px;text-align:center;align-items:center}
+.hoja>*{max-width:100%}
+.hoja .fecha{font-size:.82rem;font-weight:700;color:var(--salvia-osc);margin:0}
+.hoja h2{font-family:var(--f-titulo);color:var(--rosa-osc);margin:0;font-size:1.55rem;line-height:1.3;text-wrap:balance}
+.hoja p{margin:0;max-width:44ch}
+.carta{text-align:left;display:flex;flex-direction:column;gap:12px;width:100%}
+.firma{font-family:var(--f-mano);font-size:1.7rem;color:var(--rosa-osc);align-self:flex-end}
+.vale{width:100%;background:var(--salvia-suave);border:2px dashed var(--salvia-osc);border-radius:16px;padding:20px 16px;display:flex;flex-direction:column;gap:8px;align-items:center}
+.vale strong{font-family:var(--f-titulo);font-size:1.3rem;line-height:1.35}
+.vale small{color:var(--tenue)}
+.destacado{font-family:var(--f-mano);font-size:1.75rem;line-height:1.3;color:var(--salvia-osc)}
+.caja{background:var(--rosa-suave);border-radius:16px;padding:16px;width:100%;min-height:86px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px}
+ol.pasos{text-align:left;margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+.memo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%;max-width:320px}
+.memo button{aspect-ratio:1;border:0;border-radius:12px;background:var(--salvia);font-size:1.8rem;padding:0}
+.memo button.vista{background:var(--rosa-suave)}
+.campo{position:relative;width:100%;height:240px;background:var(--cielo);border-radius:16px;overflow:hidden}
+.campo button{position:absolute;width:48px;height:48px;border:0;background:none;font-size:2rem;padding:0;line-height:1;animation:flotar 3s ease-in-out infinite alternate}
+@keyframes flotar{to{transform:translate(18px,26px) rotate(60deg)}}
+.rasca{position:relative;width:100%;max-width:320px;height:150px}
+.rasca .caja{height:100%}
+.rasca canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:16px;touch-action:none;cursor:crosshair}
+.abrazo{width:150px;height:150px;border-radius:50%;border:0;font-size:3.4rem;background:conic-gradient(var(--rosa) var(--p,0%),var(--rosa-suave) 0);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.lista{text-align:left;display:flex;flex-direction:column;gap:10px;width:100%;padding:0;margin:0;list-style:none}
+.lista label{display:flex;gap:10px;align-items:flex-start;background:var(--salvia-suave);border-radius:12px;padding:10px 12px;cursor:pointer}
+.lista input{width:20px;height:20px;margin-top:3px;accent-color:var(--rosa-osc);flex:none}
+svg .flor{transform-box:fill-box;transform-origin:center;transition:transform .6s,opacity .6s}
+svg .brote{transform:scale(.15);opacity:.35}
+@media (prefers-reduced-motion:reduce){.cae{display:none}.amuleto.hoy,.campo button{animation:none}svg .flor{transition:none}}
+</style>
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="sakura">
+      <g fill="#eeb9c1">
+        <path id="pet" d="M0 0C-9-5-11-17-4-20L0-16 4-20C11-17 9-5 0 0Z"/>
+        <use href="#pet" transform="rotate(72)"/><use href="#pet" transform="rotate(144)"/><use href="#pet" transform="rotate(216)"/><use href="#pet" transform="rotate(288)"/>
+      </g>
+      <circle r="3.5" fill="#a85d6b"/>
+    </g>
+    <g id="lirio">
+      <g fill="#fffdfb" stroke="#a9bda3" stroke-width="1.2">
+        <path id="pl" d="M0 0C-10-8-9-24 0-33 9-24 10-8 0 0Z"/>
+        <use href="#pl" transform="rotate(60)"/><use href="#pl" transform="rotate(120)"/><use href="#pl" transform="rotate(180)"/><use href="#pl" transform="rotate(240)"/><use href="#pl" transform="rotate(300)"/>
+      </g>
+      <path d="M0 0L-8-12M0 0L2-15M0 0L11-9" stroke="#8a9a5b" stroke-width="1.5" fill="none"/>
+      <g fill="#d39a4e"><circle cx="-8" cy="-12" r="2.4"/><circle cx="2" cy="-15" r="2.4"/><circle cx="11" cy="-9" r="2.4"/></g>
+    </g>
+  </defs>
+</svg>
+
+<div id="cielo" aria-hidden="true"></div>
+<main>
+  <div id="aviso-revision" hidden><strong>Modo revisión: todo está desbloqueado</strong><button class="btn sec" id="salir">Salir</button></div>
+  <header>
+    <svg class="portada" viewBox="0 0 420 230" role="img" aria-label="Una conejita con bufanda verde entre flores de cerezo y lirios">
+      <path d="M-10 28C70 40 110 20 175 48M62 33C80 55 82 66 100 78M430 20C370 22 335 55 290 46M352 34C345 62 322 70 318 88" stroke="#8d6f66" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <use href="#sakura" x="38" y="34"/><use href="#sakura" transform="translate(100 80) scale(.8)"/><use href="#sakura" transform="translate(128 30) scale(1.1)"/><use href="#sakura" transform="translate(176 50) scale(.65)"/>
+      <use href="#sakura" transform="translate(388 28)"/><use href="#sakura" transform="translate(318 90) scale(.75)"/><use href="#sakura" transform="translate(292 44) scale(.9)"/>
+      <path d="M80 232C82 200 76 180 64 166M340 232C338 200 346 180 358 164" stroke="#7f9a79" stroke-width="5" fill="none"/>
+      <path d="M80 215C50 208 40 190 38 180 62 184 76 198 80 215ZM340 215C370 208 380 190 382 180 358 184 344 198 340 215Z" fill="#a9bda3"/>
+      <use href="#lirio" transform="translate(64 164) scale(1.15) rotate(-14)"/><use href="#lirio" transform="translate(358 162) scale(1.15) rotate(16)"/>
+      <g stroke="#6d5a60" stroke-width="2.2" fill="#fffdfb">
+        <path d="M185 112C162 80 164 42 181 40 198 40 205 78 203 106Z"/>
+        <path d="M218 106C220 76 238 52 256 56 272 62 270 88 252 90 242 88 239 98 236 112Z"/>
+        <path d="M162 232C160 200 178 180 210 180s50 20 48 52Z"/>
+        <ellipse cx="210" cy="141" rx="48" ry="42"/>
+      </g>
+      <path d="M185 100C175 80 176 58 182 56 190 60 193 80 193 99Z" fill="#f0c4ca"/>
+      <path d="M182 137q9-10 18 0M220 137q9-10 18 0" stroke="#4d3d43" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <ellipse cx="177" cy="154" rx="10" ry="6" fill="#f0c4ca"/><ellipse cx="243" cy="154" rx="10" ry="6" fill="#f0c4ca"/>
+      <path d="M205 149q5-4 10 0l-5 6Z" fill="#c58a90"/>
+      <path d="M201 159q5 5 9-2 4 7 9 2" stroke="#4d3d43" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M170 176c24 16 56 16 80 0l6 14c-28 20-64 20-92 0ZM232 190l22 34-18 6-16-34Z" fill="#7f9a79"/>
+      <use href="#sakura" transform="translate(236 103) scale(.75)"/>
+    </svg>
+    <h1>Para mi Hako</h1>
+    <p class="sub">Mi conejita, aquí tienes 24 detallitos. Se abre uno cada día hasta Nochebuena.</p>
+    <p id="faltan"></p>
+    <button class="btn" id="btn-hoy" hidden></button>
+  </header>
+  <ul id="rejilla" aria-label="Calendario de adviento"></ul>
+  <footer>
+    <p id="cuenta"></p>
+    <button id="secreto" type="button">hecho con cariño, de Jason</button>
+    <form id="llave" hidden><input id="clave" type="password" autocomplete="off" aria-label="Clave de revisión" placeholder="Clave"><button class="btn sec">Entrar</button></form>
+  </footer>
+</main>
+<dialog id="ventana" aria-labelledby="titulo-dia"><div class="hoja">
+  <p class="fecha" id="fecha-dia"></p>
+  <h2 id="titulo-dia"></h2>
+  <div class="hoja" id="cuerpo" style="padding:0;width:100%"></div>
+  <button class="btn sec" id="cerrar">Cerrar cajita</button>
+</div></dialog>
+<div id="toast" role="status" hidden></div>
+
+<script>
+(function(){
+const CLAVE='conejo24';
+const $=s=>document.querySelector(s);
+const leer=(k,d)=>{try{const v=localStorage.getItem('hako:'+k);return v===null?d:JSON.parse(v)}catch(e){return d}};
+const guardar=(k,v)=>{try{localStorage.setItem('hako:'+k,JSON.stringify(v))}catch(e){}};
+let abiertos=leer('abiertos',[]), revision=false;
+
+const el=(tag,props,...hijos)=>{const n=document.createElement(tag);Object.assign(n,props||{});n.append(...hijos);return n};
+const p=(t,c)=>el('p',{textContent:t,className:c||''});
+const boton=(t,fn,c)=>el('button',{type:'button',className:c||'btn',textContent:t,onclick:fn});
+const carta=(c,...parrafos)=>c.append(el('div',{className:'carta'},...parrafos.map(t=>p(t)),el('span',{className:'firma',textContent:'Tu Jason'})));
+const vale=(c,titulo,detalle)=>c.append(el('div',{className:'vale'},el('span',{textContent:'Vale por'}),el('strong',{textContent:titulo}),p(detalle),el('small',{textContent:'Para canjearlo, mándame captura.'})));
+const cancion=(c,nombre,info,nota)=>c.append(p(nombre,'destacado'),p(info),p(nota),el('a',{className:'btn',href:'https://www.youtube.com/results?search_query='+encodeURIComponent(nombre+' '+info),target:'_blank',rel:'noopener',textContent:'Buscar en YouTube'}));
+function baraja(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function sacador(c,etiqueta,frases,inicial){
+  let bolsa=[];const txt=p(inicial,'destacado'),caja=el('div',{className:'caja'},txt);
+  txt.setAttribute('aria-live','polite');
+  c.append(caja,boton(etiqueta,()=>{if(!bolsa.length)bolsa=baraja(frases);txt.textContent=bolsa.pop()}));
+}
+
+const DIAS=[
+{t:'Bienvenida a tu calendario',f:c=>carta(c,
+ 'Mi Hako:',
+ 'Sé que te encanta la Navidad y los detallitos, así que te hice este calendario. No podemos estar en el mismo lugar todavía, pero sí puedo aparecer un ratito en cada uno de tus días de diciembre.',
+ 'Hay cartas, jueguitos, canciones y vales que te voy a cumplir. Entra cada día, sin hacer trampa, conejita.')},
+{t:'Una canción chiquita como un hada',f:c=>cancion(c,'Arrietty\'s Song','Cécile Corbel, de la película de Ghibli sobre Arrietty','Ponte audífonos, cierra los ojitos y escúchala completa. Después me cuentas qué te imaginaste.')},
+{t:'Tu omikuji de diciembre',f:c=>{c.append(p('En los templos de Japón se saca un papelito de la suerte. Este es el tuyo, y en este todas las suertes salen bonitas.'));sacador(c,'Agitar la cajita',[
+ 'Daikichi (gran suerte): hoy alguien piensa mucho en ti. Pista: soy yo.',
+ 'Gran suerte en el arte: tu próximo dibujo te va a gustar.',
+ 'Suerte en el amor: recibirás un mensaje cariñoso si lo pides.',
+ 'Suerte dulce: hoy te toca comer algo rico sin culpa.',
+ 'Suerte tranquila: descansa, mi niña, te lo ganaste.'],'...')}},
+{t:'Ábrela cuando me extrañes',f:c=>carta(c,
+ 'Conejita:',
+ 'Si hoy me extrañas, acuérdate de que de este lado también hay alguien pensando en ti. La distancia es real, pero el cariño también.',
+ 'Respira bonito, haz algo que te guste y escríbeme cuando puedas. Yo voy a estar feliz de leerte.')},
+{t:'Un haiku para ti',f:c=>{c.append(el('div',{className:'caja'},p('Cae la nieve','destacado'),p('en mi pantalla brilla','destacado'),p('tu cerezo en flor','destacado')),p('Lo escribí pensando en ti. Si te animas, respóndeme con otro de tres líneas.'))}},
+{t:'El frasco de razones',f:c=>{c.append(p('Saca todas las que quieras.'));sacador(c,'Sacar una razón',[
+ 'Porque eres tierna incluso sin proponértelo.',
+ 'Porque un detallito chiquito te puede alegrar.',
+ 'Porque de un juego salió alguien a quien quiero mucho.',
+ 'Porque te emociona la Navidad y eso se contagia.',
+ 'Porque haces cosas bonitas con tus manos y tus dibujos.',
+ 'Porque a tu lado, hasta de lejos, me siento acompañado.',
+ 'Porque eres mi conejita y punto.'],'Te quiero porque...')}},
+{t:'Reto de dibujo',f:c=>{c.append(p('Hoy te toca a ti, artista.'),el('div',{className:'caja'},p('Dibuja a nuestros personajes tomando algo calientito en Navidad.','destacado')),p('Y para que sea justo, yo también hago el mío. Los intercambiamos hoy. Prohibido reírse (mucho).'))}},
+{t:'Memorama navideño',f:c=>{
+ const info=p('Encuentra las 6 parejas.'),g=el('div',{className:'memo'});let a=null,bloq=false,ok=0;
+ info.setAttribute('aria-live','polite');
+ baraja(['🌸','🐰','⭐','❄️','🎄','🕯️'].flatMap(x=>[x,x])).forEach((s,i)=>{
+  const b=boton('',()=>{if(bloq||b.textContent)return;b.textContent=s;b.className='vista';b.setAttribute('aria-label',s);
+   if(!a){a=b;return}
+   if(a.textContent===s){a=null;if(++ok===6)info.textContent='¡Ganaste! Premio: pídeme un audio diciéndote cosas lindas.';return}
+   bloq=true;const prev=a;a=null;setTimeout(()=>{[prev,b].forEach(x=>{x.textContent='';x.className='';x.setAttribute('aria-label','Carta oculta')});bloq=false},800)},' ');
+  b.className='';b.setAttribute('aria-label','Carta oculta');g.append(b)});
+ c.append(info,g)}},
+{t:'Se levanta el viento',f:c=>{c.append(p('"Le vent se lève, il faut tenter de vivre."','destacado'),p('Se levanta el viento, hay que intentar vivir. Es un verso del poeta Paul Valéry, el que acompaña a tu película favorita.'));
+ cancion(c,'Hikouki-gumo','Yumi Arai, canción final de Se levanta el viento','Hoy escúchala y piensa en algo que quieras intentar. Yo te voy a animar.')}},
+{t:'Un ramo que florece',f:c=>{
+ const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 260 220');s.style.width='100%';s.style.maxWidth='300px';s.style.background='linear-gradient(#cfdcc8,#e6eee1)';s.style.borderRadius='16px';
+ const pos=[[75,70,'lirio'],[135,45,'lirio'],[190,80,'lirio'],[105,112,'sakura'],[165,118,'sakura']];
+ s.innerHTML=pos.map(q=>`<path d="M130 215Q130 150 ${q[0]} ${q[1]}" stroke="#7f9a79" stroke-width="4" fill="none"/>`).join('')+
+  pos.map(q=>`<g transform="translate(${q[0]} ${q[1]}) scale(1.15)"><g class="flor brote"><use href="#${q[2]}"/></g></g>`).join('')+
+  '<path d="M108 165h44l-8 20h-28ZM130 175l-30 32M130 175l30 32" fill="#c58a90" stroke="#c58a90" stroke-width="6" stroke-linejoin="round"/>';
+ const msg=p('Lirios blancos y flores de cerezo, tus favoritas.');
+ const b=boton('Hacer florecer',()=>{const f=s.querySelector('.brote');if(f)f.classList.remove('brote');if(!s.querySelector('.brote')){msg.textContent='Un ramo que no se marchita, para mi niña.';b.disabled=true}});
+ c.append(s,msg,b)}},
+{t:'Una tarde en Sky',f:c=>vale(c,'Una tarde de Sky, tú mandas','Tú eliges el reino, las velas y dónde sentarnos a conversar. Yo te sigo.')},
+{t:'Donde empezó todo',f:c=>carta(c,
+ 'Mi niña:',
+ 'Entramos a Sky a jugar y terminé encontrando a alguien con quien me gusta quedarme conversando. Primero fuimos amigos, nos fuimos contando cosas y, casi sin darnos cuenta, nació este cariño.',
+ 'Son unos tres meses y ya eres una parte muy bonita de mis días. Gracias por coincidir conmigo.')},
+{t:'Estrellita de la suerte',f:c=>{c.append(p('Una manualidad japonesa para hacer los dos, cada uno en su casa. Después nos mandamos foto.'),el('ol',{className:'pasos'},...[
+ 'Corta una tira de papel de 1,5 cm de ancho por unos 29 cm.',
+ 'Haz un nudo cerca de un extremo y aplánalo con cuidado: queda un pentágono.',
+ 'Esconde la puntita corta dentro del doblez.',
+ 'Envuelve la tira larga alrededor del pentágono, lado por lado.',
+ 'Mete el final debajo de una capa.',
+ 'Aprieta suave con las uñas el centro de cada lado hasta que se infle la estrella.'].map(t=>el('li',{textContent:t}))),p('Pide un deseo al terminar y guárdala.'))}},
+{t:'Atrapa los pétalos',f:c=>{
+ const info=p('Toca los 8 pétalos para descubrir el mensaje.','destacado'),z=el('div',{className:'campo'});let n=0;
+ info.setAttribute('aria-live','polite');
+ for(let i=0;i<8;i++){const b=boton('🌸',()=>{b.remove();n++;info.textContent=n<8?n+' de 8':'Atrapaste todos, igual que atrapaste mi corazón.'},' ');b.className='';b.setAttribute('aria-label','Pétalo');
+  b.style.left=(4+(i%4)*23+Math.random()*5)+'%';b.style.top=(8+(i>3?105:0)+Math.random()*50)+'px';b.style.animationDelay=(-Math.random()*3)+'s';z.append(b)}
+ c.append(info,z)}},
+{t:'Chocolate a la distancia',f:c=>vale(c,'Un chocolate caliente a la distancia','Cada uno prepara el suyo cuando pueda y nos mandamos foto. Gana la taza más bonita.')},
+{t:'¿Cuánto sabes de nosotros?',f:c=>{
+ const Q=[['¿Dónde nos conocimos?',['En Sky','En una librería','En un concierto'],0],['¿Qué fuimos primero?',['Rivales','Amigos','Vecinos'],1],['¿Cuándo es mi cumple?',['22 de noviembre','24 de diciembre','1 de abril'],2]];
+ let i=0;const z=el('div',{className:'hoja'});z.style.padding='0';
+ const pinta=()=>{if(i===Q.length){z.replaceChildren(p('¡Todas correctas! Ganaste un "te quiero" extra por mensaje, cuando tú lo pidas.','destacado'));return}
+  const aviso=p('');aviso.setAttribute('aria-live','polite');
+  z.replaceChildren(p(Q[i][0],'destacado'),...Q[i][1].map((o,k)=>boton(o,()=>{if(k===Q[i][2]){i++;pinta()}else aviso.textContent='Mmm, inténtalo otra vez, conejita.'},'btn sec')),aviso)};
+ pinta();c.append(z)}},
+{t:'Tu tablita de deseos',f:c=>{
+ const t=el('textarea',{id:'deseo',rows:4,value:leer('deseo',''),placeholder:'Mi deseo es...'});t.style.width='100%';t.oninput=()=>guardar('deseo',t.value);
+ const aviso=p('');aviso.setAttribute('aria-live','polite');
+ c.append(p('En Japón se escriben deseos en tablitas llamadas ema. Escribe el tuyo y mándamelo.'),t,boton('Copiar mi deseo',()=>{
+  const falla=()=>{t.select();aviso.textContent='Selecciona el texto y cópialo a mano.'};
+  if(!t.value.trim()){aviso.textContent='Primero escribe tu deseo.';return}
+  try{navigator.clipboard.writeText(t.value).then(()=>aviso.textContent='Copiado. Ahora pégalo en nuestro chat.',falla)}catch(e){falla()}}),aviso)}},
+{t:'Rasca y descubre',f:c=>{
+ const cv=el('canvas',{width:320,height:150}),w=el('div',{className:'rasca'},el('div',{className:'caja'},p('Eres lo más tierno que me dejó este año.','destacado')),cv);
+ c.append(p('Pasa el dedo sobre la tarjeta.'),w,boton('Descubrir todo',e=>{cv.remove();e.target.remove()},'btn sec'));
+ const x=cv.getContext('2d');x.fillStyle='#a9bda3';x.fillRect(0,0,320,150);x.fillStyle='#fffdfb';x.font='700 22px sans-serif';x.textAlign='center';x.fillText('Rasca aquí',160,82);
+ let on=false;const r=e=>{if(!on)return;const b=cv.getBoundingClientRect();x.globalCompositeOperation='destination-out';x.beginPath();x.arc((e.clientX-b.left)*320/b.width,(e.clientY-b.top)*150/b.height,22,0,7);x.fill()};
+ cv.onpointerdown=e=>{on=true;cv.setPointerCapture(e.pointerId);r(e)};cv.onpointermove=r;cv.onpointerup=cv.onpointercancel=()=>on=false}},
+{t:'Un vals para soñar',f:c=>cancion(c,'Merry-Go-Round of Life','Joe Hisaishi, de El increíble castillo vagabundo','Imagina que la bailamos. No prometo bailar bien, pero sí no soltarte.')},
+{t:'El cuento de la conejita',f:c=>{c.append(el('div',{className:'carta'},...[
+ 'Había una vez una conejita que juntaba cositas bonitas: un pétalo, un copo de nieve, un dibujo a medio pintar.',
+ 'Una noche de diciembre encontró una lucecita que parecía perdida. No sabía de dónde venía, pero se sentó a su lado y conversaron.',
+ 'Volvieron a verse la noche siguiente, y la otra. La conejita descubrió que no hacía falta estar cerca para sentirse abrigada.',
+ 'Desde entonces, entre sus cositas bonitas, guarda una que no cabe en ninguna caja.'].map(t=>p(t))),p('Fin. ¿Te animas a dibujar una escena?','destacado'))}},
+{t:'Abrazo a distancia',f:c=>{
+ const msg=p('Mantén presionado el corazón hasta que se llene.'),b=boton('🤍',null,'abrazo');msg.setAttribute('aria-live','polite');b.setAttribute('aria-label','Mantén presionado para abrazar');
+ let v=0,id=null;const para=()=>{clearInterval(id);id=null;if(v<100){v=0;b.style.setProperty('--p','0%')}};
+ const va=()=>{if(id||v>=100)return;id=setInterval(()=>{v+=2;b.style.setProperty('--p',v+'%');if(v>=100){clearInterval(id);id=null;b.textContent='💗';msg.textContent='Abrazo recibido. Te lo devuelvo más fuerte.'}if(!b.isConnected)clearInterval(id)},60)};
+ b.onpointerdown=va;b.onpointerup=b.onpointerleave=b.onpointercancel=b.onblur=para;b.oncontextmenu=e=>e.preventDefault();
+ b.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();va()}};b.onkeyup=para;
+ c.append(msg,b)}},
+{t:'Hace un mes cumpliste años',f:c=>{
+ const vela=p('🕯️🎂'),msg=p('Hoy hace un mes de tu cumple, así que te mereces otra velita. Pide un deseo y sopla.');vela.style.fontSize='4rem';msg.setAttribute('aria-live','polite');
+ const b=boton('Soplar',()=>{vela.textContent='✨🎂✨';msg.textContent='Ojalá se cumpla. Me alegra muchísimo que existas, mi Hako.';b.disabled=true});c.append(vela,msg,b)}},
+{t:'Cuando nos veamos',f:c=>{
+ const L=['Darnos el primer abrazo, uno largo','Sentarnos bajo un árbol con flores','Comer algo japonés','Hacer una manualidad juntos','Ver una peli de Ghibli en el mismo sillón'];
+ const m=leer('lista',[]);
+ c.append(p('Todavía no sé cuándo será, pero sí quiero que pase. Marca lo que te provoque.'),el('ul',{className:'lista'},...L.map((t,i)=>{const k=el('input',{type:'checkbox',id:'plan'+i,checked:!!m[i]});k.onchange=()=>{m[i]=k.checked;guardar('lista',m)};return el('li',{},el('label',{},k,el('span',{textContent:t})))})),p('Mándame captura de tu lista.'))}},
+{t:'Feliz Nochebuena, mi Hako',f:c=>{
+ c.append(p('🎄🐰🌸','destacado'));
+ carta(c,'Llegaste a la última cajita, mi conejita.',
+ 'Durante 24 días quise que sintieras que estoy contigo, aunque sea desde lejos. Gracias por tu ternura, por tus detalles y por hacer que esta Navidad se sienta distinta.',
+ 'Quiero seguir sumando días contigo, en Sky, en nuestros mensajes y algún día frente a frente. Feliz Navidad. Te quiero mucho.')}}
+];
+
+const colores=['var(--salvia)','var(--rosa-suave)','var(--lila)','var(--durazno)','var(--cielo)','var(--rosa)'];
+const fechaDe=d=>new Date(2026,11,d);
+const libre=d=>revision||new Date()>=fechaDe(d);
+const esHoy=d=>{const n=new Date();return n.getFullYear()===2026&&n.getMonth()===11&&n.getDate()===d};
+let avisoT;
+function toast(t){const n=$('#toast');n.textContent=t;n.hidden=false;clearTimeout(avisoT);avisoT=setTimeout(()=>n.hidden=true,2800)}
+const nudo='<svg class="nudo" viewBox="0 0 30 20" aria-hidden="true"><path d="M15 12C2-4-2 14 15 12 32 14 28-4 15 12ZM15 12l-6 8M15 12l6 8" fill="none" stroke="#8f4f5a" stroke-width="2.2" stroke-linecap="round"/></svg>';
+
+function pintar(){
+  const r=$('#rejilla'),foco=document.activeElement&&document.activeElement.dataset.dia;r.replaceChildren();
+  DIAS.forEach((_,i)=>{const d=i+1,ok=libre(d),visto=abiertos.includes(d),hoy=ok&&esHoy(d)&&!visto;
+    const est=!ok?'🔒':hoy?'Hoy':visto?'🌸':'Abrir';
+    const b=el('button',{type:'button',className:'amuleto '+(!ok?'cerrado':hoy?'hoy':visto?'abierto':'')});
+    b.dataset.dia=d;b.style.setProperty('--c',colores[i%colores.length]);
+    b.innerHTML=nudo+`<span class="bolsa"><span class="num">${d}</span><span class="estado">${est}</span></span>`;
+    b.setAttribute('aria-label',`Día ${d}, ${!ok?'bloqueado':visto?'ya abierto':'disponible'}`);
+    b.onclick=()=>abrir(d);r.append(el('li',{},b));if(foco==d)b.dataset.foco=1});
+  const f=r.querySelector('[data-foco]');if(f)f.focus({preventScroll:true});
+  const n=new Date(),faltan=Math.round((fechaDe(25)-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);
+  $('#faltan').textContent=faltan>1?`Faltan ${faltan} días para Navidad`:faltan===1?'Mañana es Navidad':faltan===0?'¡Feliz Navidad!':'Nuestro diciembre 2026';
+  $('#cuenta').textContent=`Llevas ${abiertos.length} de 24 cajitas abiertas`;
+  const h=$('#btn-hoy'),d=n.getDate();h.hidden=!(n.getFullYear()===2026&&n.getMonth()===11&&d<=24);
+  if(!h.hidden){h.textContent=`Abrir la cajita de hoy (${d})`;h.onclick=()=>abrir(d)}
+  $('#aviso-revision').hidden=!revision;
+}
+function abrir(d){
+  if(!libre(d)){toast(`Todavía no, conejita. Se abre el ${d} de diciembre.`);return}
+  const dia=DIAS[d-1],c=$('#cuerpo');c.replaceChildren();
+  $('#fecha-dia').textContent=`${d} de diciembre`;$('#titulo-dia').textContent=dia.t;dia.f(c);
+  $('#toast').hidden=true;$('#ventana').showModal();$('#ventana').scrollTop=0;
+  if(!revision&&!abiertos.includes(d)){abiertos.push(d);guardar('abiertos',abiertos)}
+  pintar();
+}
+$('#cerrar').onclick=()=>$('#ventana').close();
+$('#ventana').addEventListener('close',()=>{if(!$('#ventana').open)$('#cuerpo').replaceChildren()});
+let toques=0;
+$('#secreto').onclick=()=>{if(++toques>=5){$('#llave').hidden=false;$('#clave').focus()}};
+$('#llave').onsubmit=e=>{e.preventDefault();if($('#clave').value.trim().toLowerCase()===CLAVE){revision=true;$('#llave').hidden=true;$('#clave').value='';toques=0;pintar();scrollTo(0,0)}else toast('Esa no es la clave.')};
+$('#salir').onclick=()=>{revision=false;pintar()};
+
+const cielo=$('#cielo');
+for(let i=0;i<22;i++){const s=el('span',{className:'cae '+(i%2?'petalo':'nieve')});s.style.left=Math.random()*100+'%';s.style.animationDuration=(9+Math.random()*10)+'s';s.style.animationDelay=(-Math.random()*18)+'s';s.style.opacity=.55+Math.random()*.4;cielo.append(s)}
+
+pintar();
+let dia=new Date().getDate();
+const revisaFecha=()=>{const n=new Date().getDate();if(n!==dia){dia=n;pintar()}};
+setInterval(revisaFecha,30000);document.addEventListener('visibilitychange',revisaFecha);
+})();
+</script>
+
+</body>
+</html>
